@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:      #070b14;
+  --card:    #0d1424;
+  --border:  #162040;
+  --border2: #1e2e50;
+  --text:    #e2e8f8;
+  --dim:     #4a6080;
+  --cyan:    #00d4ff;
+  --teal:    #00ffcc;
+  --rose:    #ff4d7d;
+  --amber:   #ffaa00;
+  --green:   #00ff88;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* Grid scanlines effect */
+.scanlines {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 212, 255, 0.015) 2px,
+      rgba(0, 212, 255, 0.015) 4px
+    );
+}
+
+/* Glow effects */
+.glow-cyan  { box-shadow: 0 0 20px rgba(0,212,255,0.25), 0 0 40px rgba(0,212,255,0.1); }
+.glow-teal  { box-shadow: 0 0 20px rgba(0,255,204,0.2); }
+.glow-rose  { box-shadow: 0 0 20px rgba(255,77,125,0.2); }
+.text-glow  { text-shadow: 0 0 20px currentColor; }
+
+/* Canvas fills its container */
+canvas { display: block; }
+
+/* Animated background grid */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+}
+
+/* Status dot pulse */
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.6); opacity: 0.4; }
+}
+.status-dot { animation: statusPulse 2s ease-in-out infinite; }
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-anim { animation: countUp 0.4s ease forwards; }
+
+/* Chart line draw */
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+.line-draw {
+  stroke-dasharray: 1000;
+  animation: drawLine 1.5s ease forwards;
+}
